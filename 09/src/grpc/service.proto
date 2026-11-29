@@ -1,0 +1,30 @@
+
+syntax = "proto3";
+
+package asetserver;
+
+// Struktur data server
+message AsetServer {
+    int32 id = 1;
+    int32 jumlah_core = 2;
+    string kode_rak = 3;
+    string nama_server = 4;
+    bool aktif = 5;
+    float penggunaan_cpu = 6;
+}
+
+// Permintaan berdasarkan ID
+message ServerRequest {
+    int32 id = 1;
+}
+
+// Respons server
+message ServerResponse {
+    AsetServer server = 1;
+}
+
+// Layanan gRPC
+service AsetServerService {
+    rpc GetServerById (ServerRequest)
+        returns (ServerResponse);
+}
