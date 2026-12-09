@@ -35,14 +35,14 @@ gRPC menyediakan komunikasi remote procedure call antara client dan server. Bent
 
 Database yang digunakan adalah `08/departemen-sdm.db` dari pertemuan sebelumnya. Untuk tugas pertemuan ini, tabel yang digunakan adalah `aset_server`, dengan satu primary key dan kolom bertipe `INT`, `CHAR`, `VARCHAR`, `BOOLEAN`, dan `FLOAT`.
 
-| Kolom            | Tipe data     | Keterangan                |
-| ---------------- | ------------- | ------------------------- |
-| `id`             | `INTEGER`     | Primary key               |
-| `jumlah_core`    | `INT`         | Jumlah core server        |
-| `kode_rak`       | `CHAR(5)`     | Kode rak                  |
-| `nama_server`    | `VARCHAR(50)` | Nama server               |
-| `aktif`          | `BOOLEAN`     | Status aktif              |
-| `penggunaan_cpu` | `FLOAT`       | Persentase penggunaan CPU |
+| Kolom | Tipe data | Keterangan |
+| --- | --- | --- |
+| `id` | `INTEGER` | Primary key |
+| `jumlah_core` | `INT` | Jumlah core server |
+| `kode_rak` | `CHAR(5)` | Kode rak |
+| `nama_server` | `VARCHAR(50)` | Nama server |
+| `aktif` | `BOOLEAN` | Status aktif |
+| `penggunaan_cpu` | `FLOAT` | Persentase penggunaan CPU |
 
 Tabel `aset_server` berisi lima baris. GraphQL mengembalikan seluruh baris, sedangkan client gRPC pada tugas ini meminta baris dengan `id = 2`.
 
@@ -201,15 +201,15 @@ Output client menampilkan data server ID 2: 8 core, kode rak `RK-01`, nama `srv-
 
 ## 5. Hasil Praktikum
 
-| No. | Bagian         | Hasil                                                                                                                                      |
-| --- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1   | Database       | Tabel `aset_server` mempunyai satu primary key dan mencakup tipe `INT`, `CHAR`, `VARCHAR`, `BOOLEAN`, serta `FLOAT`; tersedia lima record. |
-| 2   | GraphQL server | Endpoint `/graphql` menyediakan query `semuaServer` yang mengambil seluruh record aset server.                                             |
-| 3   | GraphQL client | Client menerima dan mencetak lima record dari endpoint GraphQL.                                                                            |
-| 4   | Kontrak gRPC   | `service.proto` mendefinisikan message aset, request berdasarkan ID, response satu aset, dan prosedur `GetServerById`.                     |
-| 5   | Kompilasi gRPC | Kompilasi menghasilkan `service_pb2.py` dan `service_pb2_grpc.py` di `src/grpc`.                                                           |
-| 6   | gRPC server    | Server berhasil berjalan pada port 50051 dan membaca data dari SQLite.                                                                     |
-| 7   | gRPC client    | Request ID 2 berhasil mengembalikan data `srv-db-01`.                                                                                      |
+| No. | Bagian | Hasil |
+| --- | --- | --- |
+| 1 | Database | Tabel `aset_server` mempunyai satu primary key dan mencakup tipe `INT`, `CHAR`, `VARCHAR`, `BOOLEAN`, serta `FLOAT`; tersedia lima record. |
+| 2 | GraphQL server | Endpoint `/graphql` menyediakan query `semuaServer` yang mengambil seluruh record aset server. |
+| 3 | GraphQL client | Client menerima dan mencetak lima record dari endpoint GraphQL. |
+| 4 | Kontrak gRPC | `service.proto` mendefinisikan message aset, request berdasarkan ID, response satu aset, dan prosedur `GetServerById`. |
+| 5 | Kompilasi gRPC | Kompilasi menghasilkan `service_pb2.py` dan `service_pb2_grpc.py` di `src/grpc`. |
+| 6 | gRPC server | Server berhasil berjalan pada port 50051 dan membaca data dari SQLite. |
+| 7 | gRPC client | Request ID 2 berhasil mengembalikan data `srv-db-01`. |
 
 ## 6. Analisis
 
@@ -223,13 +223,13 @@ Screenshot awal berisi contoh materi untuk tabel `sdm`, sedangkan bukti tugas se
 
 ## 7. Kendala dan Solusi
 
-| Kendala atau hal yang perlu diperhatikan                                                                     | Solusi atau pemahaman                                                                                                                                      |
-| ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Contoh GraphQL awal memakai tabel `sdm`, tidak sama dengan tabel tugas.                                      | Membedakan demonstrasi materi dari source dan hasil tugas yang menggunakan `aset_server`.                                                                  |
-| Client gRPC memerlukan stub yang dihasilkan dari definisi proto yang sama dengan server.                     | Mengompilasi `src/grpc/service.proto` ke `src/grpc` dan menggunakan hasil generate di direktori tersebut.                                                  |
-| Ada salinan file proto dan hasil generate di direktori server/client yang masih mendefinisikan `SdmService`. | Menggunakan file root `src/grpc/service.proto` dan hasil kompilasinya untuk source tugas `server.py` dan `client.py`.                                      |
-| Nilai `float` dari gRPC tercetak sebagai `54.20000076293945`.                                                | Memahami bahwa tipe `float` Protocol Buffers menggunakan presisi 32-bit sehingga nilai desimal tertentu tidak selalu tercetak persis seperti nilai sumber. |
-| Jika ID tidak tersedia, request gRPC tidak dapat mengembalikan record.                                       | Server mengirim status `NOT_FOUND`; pengujian tugas menggunakan ID 2 yang tersedia pada database.                                                          |
+| Kendala atau hal yang perlu diperhatikan | Solusi atau pemahaman |
+| --- | --- |
+| Contoh GraphQL awal memakai tabel `sdm`, tidak sama dengan tabel tugas. | Membedakan demonstrasi materi dari source dan hasil tugas yang menggunakan `aset_server`. |
+| Client gRPC memerlukan stub yang dihasilkan dari definisi proto yang sama dengan server. | Mengompilasi `src/grpc/service.proto` ke `src/grpc` dan menggunakan hasil generate di direktori tersebut. |
+| Ada salinan file proto dan hasil generate di direktori server/client yang masih mendefinisikan `SdmService`. | Menggunakan file root `src/grpc/service.proto` dan hasil kompilasinya untuk source tugas `server.py` dan `client.py`. |
+| Nilai `float` dari gRPC tercetak sebagai `54.20000076293945`. | Memahami bahwa tipe `float` Protocol Buffers menggunakan presisi 32-bit sehingga nilai desimal tertentu tidak selalu tercetak persis seperti nilai sumber. |
+| Jika ID tidak tersedia, request gRPC tidak dapat mengembalikan record. | Server mengirim status `NOT_FOUND`; pengujian tugas menggunakan ID 2 yang tersedia pada database. |
 
 ## 8. Kesimpulan
 
