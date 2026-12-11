@@ -67,8 +67,9 @@ Proses dilakukan langsung melalui Python Interactive Shell pada terminal Visual 
 
 Pertama, masuk ke direktori praktikum dan jalankan Python:
 
-cd 11
+````cd 11
 python
+```
 
 Setelah muncul tanda >>>, masukkan perintah berikut:
 
@@ -122,3 +123,4 @@ Kedua teks menghasilkan nilai hash yang berbeda. Meskipun algoritma yang digunak
 Hal tersebut menunjukkan bahwa SHA-256 dapat digunakan untuk menghasilkan identitas digital dari suatu data. Dalam blockchain, hash berperan penting untuk menjaga integritas data dan membentuk hubungan antara blok.
 
 ## 5. Hasil Praktikum
+````
