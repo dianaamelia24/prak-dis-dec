@@ -295,6 +295,8 @@ Pada praktikum ini digunakan MetaMask.
 
 **A. Instalasi MetaMask**
 
+![Menginstal Metamask](<images/3-Install Metamask.jpeg>)
+
 Langkah-langkah yang dilakukan:
 
 1. Membuka browser.
@@ -304,6 +306,8 @@ Langkah-langkah yang dilakukan:
 5. Membuka MetaMask setelah instalasi selesai.
 
 **B. Membuat wallet MetaMask**
+
+![Membuat Akun Metamask](<images/4-Membuat Akun Metamask.jpeg>)
 
 Langkah-langkah yang dilakukan:
 
@@ -321,6 +325,8 @@ Recovery Phrase dan Private Key tidak disertakan dalam laporan karena merupakan 
 
 ### 4.6 Mengaktifkan Ethereum Sepolia Testnet
 
+![Mengaktifkan Jaringan Sepolia](<images/6-Mengaktifkan Jaringan Sepoila.png>)
+
 Ethereum memiliki jaringan pengujian yang disebut testnet. Dalam praktikum ini digunakan jaringan Sepolia.
 
 Sepolia digunakan untuk mencoba transaksi dan mengenal proses blockchain tanpa harus menggunakan ETH sungguhan.
@@ -336,6 +342,10 @@ Langkah-langkah yang dilakukan:
 Setelah jaringan Sepolia dipilih, wallet dapat digunakan untuk berinteraksi dengan jaringan pengujian tersebut.
 
 ### 4.7 Menggunakan Chainlink Faucet
+
+![Menggunakan Chainlink](<images/7-Proses permintaan token Get Tokens.png>)
+
+![Mengirim Get Tokens](<images/8-Mengirim Get Tokens.png>)
 
 Untuk memperoleh token ETH testnet, praktikum menggunakan Chainlink Faucet.
 
@@ -357,6 +367,8 @@ Langkah-langkah yang dilakukan:
 Token SepoliaETH merupakan token pengujian yang tidak memiliki nilai seperti ETH pada jaringan utama Ethereum.
 
 **Analisis hasil:**
+
+![Akun Metamask Diaktifkan Dengan Sepoila](<images/9-Akun MetaMask berhasil dibuat dan Sepolia aktif.png>)
 
 Penggunaan MetaMask memberikan pemahaman mengenai cara membuat account untuk berinteraksi dengan jaringan Ethereum.
 
